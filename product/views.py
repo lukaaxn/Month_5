@@ -1,3 +1,22 @@
+from django.db.models import Avg
+from rest_framework.decorators import api_view
+@api_view(['GET'])
+def product_reviews_list_api_view(request):
+    products = Product.objects.all()
+    result = []
+    for product in products:
+        reviews = product.reviews.all()
+        avg_rating = reviews.aggregate(rating=Avg('stars'))['rating']
+        result.append({
+            'id': product.id,
+            'title': product.title,
+            'description': product.description,
+            'price': str(product.price),
+            'category': CategorySerializer(product.category).data if product.category else None,
+            'reviews': ReviewSerializer(reviews, many=True).data,
+            'rating': avg_rating
+        })
+    return Response(result)
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
