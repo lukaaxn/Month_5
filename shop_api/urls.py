@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from product import views
+from product import user_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,4 +28,7 @@ urlpatterns = [
     path('api/v1/products/reviews/', views.product_reviews_list_api_view),
     path('api/v1/reviews/', views.review_list_api_view),
     path('api/v1/reviews/<int:id>/', views.review_detail_api_view),
+    path('api/v1/users/register/', user_views.register_user),
+    path('api/v1/users/login/', user_views.login_user),
+    path('api/v1/users/confirm/', user_views.confirm_user),
 ]

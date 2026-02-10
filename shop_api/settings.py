@@ -28,8 +28,8 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
-# Application definition
 
+# Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'product',
     'rest_framework',
 ]
+
+# Кастомная модель пользователя
+AUTH_USER_MODEL = 'product.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
